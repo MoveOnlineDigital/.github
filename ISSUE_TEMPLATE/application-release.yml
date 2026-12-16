@@ -1,0 +1,136 @@
+name: Application Build & Release
+description: Request an application build, deployment or release
+title: "[RELEASE]: "
+
+body:
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target Platform
+      multiple: true
+      options:
+        - iOS
+        - Android
+        - Web
+        - Backend / API
+        - Super Admin
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: release_type
+    attributes:
+      label: Release Type
+      options:
+        - Initial Release
+        - Major Release
+        - Minor Release
+        - Patch Release
+        - Hotfix
+        - Test Build
+        - Rollback
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Application Version
+      placeholder: "Example: 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: build_number
+    attributes:
+      label: Build Number
+      placeholder: "Example: 57"
+
+  - type: input
+    id: source_branch
+    attributes:
+      label: Source Branch
+
+  - type: input
+    id: source_revision
+    attributes:
+      label: Source Commit SHA / Git Tag
+      description: Record the exact source revision before building.
+
+  - type: dropdown
+    id: destination
+    attributes:
+      label: Release Destination
+      multiple: true
+      options:
+        - Development
+        - Staging
+        - TestFlight
+        - Apple App Store
+        - Google Play Internal Testing
+        - Google Play Closed Testing
+        - Google Play Open Testing
+        - Google Play Production
+        - Production Web / API
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: release_notes
+    attributes:
+      label: Release Notes
+      description: Summarize features, improvements and bug fixes.
+    validations:
+      required: true
+
+  - type: textarea
+    id: related_issues
+    attributes:
+      label: Related Issues / Pull Requests
+      description: Reference the associated GitHub issues and pull requests.
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: Testing and Validation
+      description: Document testing performed or planned.
+
+  - type: textarea
+    id: deployment
+    attributes:
+      label: Deployment Considerations
+      description: Identify migrations, dependencies or configuration changes.
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback / Recovery Plan
+      description: Describe recovery options if the release fails.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Release Checklist
+      description: Complete applicable items before closing the release issue.
+      options:
+        - label: Source code committed and synchronized
+        - label: Code reviewed and approved
+        - label: Source commit SHA recorded
+        - label: Version and build number verified
+        - label: Build completed successfully
+        - label: Testing completed successfully
+        - label: Release artifacts and workflow run recorded
+        - label: Release notes prepared
+        - label: Release approval obtained
+        - label: Deployment or store submission completed
+        - label: Post-release validation completed
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
+      description: Include relevant references without credentials or secrets.

@@ -1,0 +1,108 @@
+name: Infrastructure & DevOps
+description: Request infrastructure, automation or operational changes
+title: "[INFRA]: "
+
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Change Category
+      multiple: true
+      options:
+        - Server Provisioning
+        - Configuration Management
+        - CI/CD Automation
+        - Networking / DNS
+        - Security / Hardening
+        - Database
+        - Backup / Recovery
+        - Monitoring / Logging
+        - Maintenance / Patching
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Request Summary
+      description: Briefly describe the requested change.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Target Environment
+      multiple: true
+      options:
+        - Development
+        - Staging
+        - Production
+        - Shared Infrastructure
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Affected Systems / Services
+      description: Identify the systems or services affected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: justification
+    attributes:
+      label: Business / Technical Justification
+    validations:
+      required: true
+
+  - type: textarea
+    id: implementation
+    attributes:
+      label: Implementation Plan
+      description: Describe the proposed implementation steps.
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Risk and Service Impact
+      description: Identify potential risks, downtime and dependencies.
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: Validation Plan
+      description: Describe how the change will be verified.
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback Plan
+      description: Describe how the change can be safely reversed.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
+      description: Include relevant references without credentials or secrets.

@@ -1,0 +1,90 @@
+name: Feature & Enhancement
+description: Request a new feature or improve existing functionality
+title: "[FEATURE]: "
+
+body:
+  - type: dropdown
+    id: request_type
+    attributes:
+      label: Request Type
+      options:
+        - New Feature
+        - Enhancement
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Request Summary
+      description: Briefly describe the requested change.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected Component
+      multiple: true
+      options:
+        - iOS
+        - Android
+        - Web
+        - Backend / API
+        - Super Admin
+        - Database
+        - Infrastructure
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: current
+    attributes:
+      label: Current Behavior
+      description: Describe the existing functionality, if applicable.
+
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed Functionality
+      description: Describe how the feature should work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: justification
+    attributes:
+      label: Business Justification
+      description: Explain why this change is needed.
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Define the conditions required to consider this request complete.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: Screenshots / Design References
+      description: Attach relevant designs or screenshots without sensitive information.
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional Information
